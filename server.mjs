@@ -11,7 +11,7 @@ const key = createPrivateKey(process.env.SIGNING_KEY_PATH
 if (key.asymmetricKeyType !== "rsa" || key.asymmetricKeyDetails.modulusLength !== 2048)
   throw new Error("Set the original 2048-bit RSA signing key for your deployed CLZ.");
 const publicKey = createPublicKey(key).export({format:"jwk"});
-const expectedModulus = "teEnWeFRPVkHgcsN48aOMLMUDxUjVyuLo5aVXzot+Cju7IGhuSAUz1LjK1S6STdmHNbQS+8yqX9rQI2bT/qgOMl2mvslbL0FkC8x7tCPHETS3f9AWMm9s3WrbvpXHBcyXP4nvg72l1nOCJCG+BNvg5VouFjq90YvJ3IgetRZ4/dUcpuG1gcc0Xudnmn0j4T1giHNYSd7trYcKc3KNq5sP7RsSaAXbWfyD7BM6u1DgyPxw0AlE+FweyEY3lr4pXApb8OGweNX5GBDFtmta0FCFJbddaay24VtJauFDV1502cd8ccCH7dq+V8tbkegmECB5ltoROvhNtX6eI0hLGVdJQ==";
+const expectedModulus = "jAyCZiW1CdpVVQfVHMnE9KeJazWDtkNu+qkfZKFjaxBVjenntQBBXdMrizwshGlw1xA0nCtNjWc6BzVB6p1d+EJqqVWOJdEa2Ec+GS5IVCsOoMI69geQ2MJCObc4XXFhoA7GAsXzLGNDwY1IbLcUvdmRRC054G9Rz4s5FXn4tJ+GLqJEP6xvL9LmLcV6oa/HK8bYE9qzkPmrPz4jBGbMXdoneP+4KF6CIe20KStyCSWd/guBdv4NvTP5Hx19ZPmhTuwclvbAKBPWC9/CCKd55PXuIUtgkcJCfJzIkgbxTP95GIKXHJrPPVbzpIc900qPVblX2IEeKJv4EclOeFVJdQ==";
 if (publicKey.n !== Buffer.from(expectedModulus, "base64").toString("base64url") || publicKey.e !== "AQAB")
   throw new Error("Signing PEM does not match the CP4-HomeKit-Final-Modules public key.");
 
