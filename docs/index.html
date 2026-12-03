@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CP4 processor license</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control system license</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2f1;color:#183431;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:620px;margin:5vh auto;background:white;border-top:5px solid #147767;padding:clamp(20px,5vw,42px);border-radius:8px}h1{margin:0 0 1.2rem;font-size:2rem}label{display:block;font-weight:600;margin-top:15px}input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #869794;border-radius:5px;color:inherit}textarea{resize:vertical}button,a{font:inherit}button{background:#125f54;color:white;border:0;border-radius:5px;font-weight:600;padding:10px 20px;margin-top:15px;cursor:pointer}button:disabled{opacity:.6}a{color:#105f54}small{font-weight:400}#status:empty{display:none}
-</style></head><body><main><h1>CP4 processor license</h1>
+</style></head><body><main><h1>Control system license</h1>
 <form id="form"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120">
 <label for="project">Project name</label><input id="project" name="project" required maxlength="160">
-<label for="serial">Processor serial number</label><input id="serial" name="serial" required maxlength="64" pattern="[A-Za-z0-9\x2D]+" autocapitalize="characters" spellcheck="false">
+<label for="serial">Control system serial number</label><input id="serial" name="serial" required maxlength="64" pattern="[A-Za-z0-9\x2D]+" autocapitalize="characters" spellcheck="false">
 <label for="notes">Additional notes <small>(optional)</small></label><textarea id="notes" name="notes" rows="4" maxlength="2000"></textarea>
 <button id="submit">Submit and download PDF</button></form>
 <p role="status" id="status"></p><section id="result" hidden><label for="key">License key</label><textarea id="key" rows="4" readonly></textarea><button id="copy" type="button">Copy key</button> <a id="download">Download PDF again</a></section>

@@ -15,10 +15,10 @@ def field(label, value):
 data = json.load(sys.stdin)
 issued = datetime.now(timezone(timedelta(minutes=data["utcOffsetMinutes"])))
 content = f"<h1>{issued:%d %B %Y} &middot; {issued:%H:%M}</h1>"
-for label, key in [('Name','name'), ('Project name','project'), ('Processor serial number','serial'), ('Additional notes','notes')]:
+for label, key in [('Name','name'), ('Project name','project'), ('Control system serial number','serial'), ('Additional notes','notes')]:
     content += field(label, data[key] or 'None provided')
 key_lines = [data['key'][i:i+72] for i in range(0, len(data['key']), 72)]
-content += '<div class="signature"><h3>License key</h3><pre>' + '\n'.join(key_lines) + '</pre></div>'
+content += '<div class="signature"><h3>License key</h3><p>In SIMPL Windows, paste this key into the module&rsquo;s <b>License_Key</b> parameter.</p><pre>' + '\n'.join(key_lines) + '</pre></div>'
 story = pdf.Story(html=content, user_css="""
 body {font-family:serif; color:#202020; font-size:12pt}
 h1 {font-family:serif; font-size:10pt; font-weight:normal; margin:0 0 23pt;
