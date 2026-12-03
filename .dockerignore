@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!docs/
+!docs/**
+!server.mjs
+!certificate.py
