@@ -55,9 +55,10 @@ async function showModuleDownloads() {
     const zip = release.assets.find(asset => asset.name === "Download-Modules.zip");
     if (!zip || !Number.isSafeInteger(zip.download_count) || zip.download_count < 0)
       throw new Error();
-    count.textContent = "Module downloads: " + zip.download_count.toLocaleString();
+    el("module-download").href = "https://github.com/4s-hub/crestron-homekit/releases/download/installer/Download-Modules.zip";
+    count.textContent = "GitHub release downloads: " + zip.download_count.toLocaleString();
   } catch {
-    count.textContent = "Module download count unavailable.";
+    count.textContent = "";
   }
 }
 showModuleDownloads();
