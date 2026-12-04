@@ -27,7 +27,7 @@ el("form").addEventListener("submit", async event => {
     const bytes = Uint8Array.from(atob(data.pdf), c => c.charCodeAt(0));
     downloadUrl = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
     el("download").href = downloadUrl;
-    el("download").download = "Your HomeKit Key.pdf";
+    el("download").download = projectPdfName(fields.project);
     el("key").value = data.key;
     el("result").hidden = false;
     el("download").click();
@@ -39,3 +39,25 @@ el("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(el("key").value); el("status").textContent = "License key copied."; }
   catch { el("key").select(); el("status").textContent = "Key selected. Use Copy."; }
 };
+
+function projectPdfName(project) {
+  const name = project.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
+    .slice(0, 100).replace(/[. ]+$/, "");
+  return (name || "Project") + " Key.pdf";
+}
+
+async function showModuleDownloads() {
+  const count = el("module-count");
+  try {
+    const response = await fetch("https://api.github.com/repos/4s-hub/crestron-homekit/releases/tags/installer", {referrerPolicy: "no-referrer"});
+    if (!response.ok) throw new Error();
+    const release = await response.json();
+    const zip = release.assets.find(asset => asset.name === "Download-Modules.zip");
+    if (!zip || !Number.isSafeInteger(zip.download_count) || zip.download_count < 0)
+      throw new Error();
+    count.textContent = "Module downloads: " + zip.download_count.toLocaleString();
+  } catch {
+    count.textContent = "Module download count unavailable.";
+  }
+}
+showModuleDownloads();
